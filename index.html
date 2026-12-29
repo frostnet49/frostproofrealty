@@ -3,13 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Frostproof Realty - Serving the Frostproof, Florida area for over 20 years. Contact Melba Taylor, Licensed Real Estate Broker, at (863) 632-3734.">
   <title>Frostproof Realty | Melba Taylor, Licensed Real Estate Broker</title>
   <style>
     /* =========================================
-       Reset & Base Styling
+       Reset & Mobile-First Base Styling
        ========================================= */
     *, *::before, *::after {
       box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px; /* Prevents automatic zoom on iOS inputs/focus */
+      scroll-behavior: smooth;
     }
 
     body {
@@ -20,17 +26,18 @@
       margin: 0;
       padding: 0;
       -webkit-font-smoothing: antialiased;
+      padding-bottom: 76px; /* Space for sticky mobile action bar */
     }
 
     /* =========================================
-       Main Container
+       Main Container (Mobile-First)
        ========================================= */
     .container {
-      max-width: 820px;
-      margin: 32px auto;
+      width: 100%;
+      max-width: 840px;
+      margin: 0 auto;
       background-color: #ffffff;
-      border-radius: 10px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
       overflow: hidden;
     }
 
@@ -41,99 +48,121 @@
       background-color: #1b4332;
       color: #ffffff;
       text-align: center;
-      padding: 40px 24px;
+      padding: 32px 20px 28px;
     }
 
     header h1 {
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.9rem, 5vw, 2.5rem);
+      font-size: clamp(1.85rem, 6vw, 2.5rem);
       letter-spacing: 0.5px;
       line-height: 1.2;
     }
 
     .header-subtitle {
-      margin: 8px 0 14px;
-      font-size: clamp(1rem, 3vw, 1.15rem);
+      margin: 8px 0 20px;
+      font-size: clamp(1rem, 3.2vw, 1.15rem);
       color: #d8f3dc;
     }
 
-    .header-contact {
+    .header-actions {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
       align-items: center;
-      gap: 8px 16px;
-      font-size: 0.98rem;
-      color: #d8f3dc;
+      width: 100%;
     }
 
-    .header-contact a {
-      color: #ffffff;
-      text-decoration: none;
+    .btn-contact {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px; /* Accessible mobile touch target */
+      width: 100%;
+      max-width: 300px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 1rem;
       font-weight: bold;
-      padding: 6px 10px;
-      border-radius: 6px;
-      background-color: rgba(255, 255, 255, 0.12);
-      transition: background-color 0.2s ease;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.1s ease;
     }
 
-    .header-contact a:hover,
-    .header-contact a:focus {
+    .btn-contact:active {
+      transform: scale(0.98);
+    }
+
+    .btn-header-primary {
+      background-color: #d8f3dc;
+      color: #1b4332;
+    }
+
+    .btn-header-primary:hover,
+    .btn-header-primary:focus {
+      background-color: #ffffff;
+    }
+
+    .btn-header-secondary {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(216, 243, 220, 0.45);
+    }
+
+    .btn-header-secondary:hover,
+    .btn-header-secondary:focus {
       background-color: rgba(255, 255, 255, 0.24);
-      text-decoration: underline;
     }
 
     /* =========================================
        Main Content Area
        ========================================= */
     main {
-      padding: 36px 32px;
+      padding: 24px 16px 32px;
     }
 
     .intro-text {
-      font-size: 1.08rem;
-      margin: 0 0 32px;
+      font-size: 1.02rem;
+      margin: 0 0 28px;
       color: #333333;
-      padding-bottom: 24px;
+      padding-bottom: 20px;
       border-bottom: 1px solid #e5e9ec;
     }
 
     .section-heading {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       color: #1b4332;
-      margin: 0 0 20px;
+      margin: 0 0 18px;
     }
 
     /* =========================================
-       Responsive Property Listings Grid/Flex
+       Property Listings (Single-Column Mobile Default)
        ========================================= */
     .listings {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
     }
 
     .listing-card {
       display: flex;
-      flex-direction: row;
+      flex-direction: column;
       background-color: #ffffff;
       border: 1px solid #e1e6ea;
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
       transition: box-shadow 0.2s ease, transform 0.2s ease;
     }
 
     .listing-card:hover {
-      box-shadow: 0 6px 16px rgba(27, 67, 50, 0.1);
-      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(27, 67, 50, 0.12);
     }
 
     .listing-image-wrap {
-      flex: 0 0 250px;
-      background-color: #e9ecef;
+      width: 100%;
+      height: 150px;
+      background-color: #1b4332;
       overflow: hidden;
     }
 
@@ -141,16 +170,14 @@
       display: block;
       width: 100%;
       height: 100%;
-      min-height: 200px;
       object-fit: cover;
-      border-radius: 0;
     }
 
     .listing-content {
-      flex: 1;
-      padding: 20px 24px;
+      padding: 18px 18px 20px;
       display: flex;
       flex-direction: column;
+      flex: 1;
     }
 
     .listing-header {
@@ -173,7 +200,7 @@
       color: #1b4332;
       font-weight: bold;
       font-size: 1.05rem;
-      padding: 4px 12px;
+      padding: 4px 14px;
       border-radius: 999px;
       letter-spacing: 0.3px;
     }
@@ -182,24 +209,24 @@
       margin: 0;
       font-size: 0.96rem;
       color: #3d4852;
-      line-height: 1.6;
+      line-height: 1.62;
     }
 
     /* =========================================
-       Contact Card Box
+       Broker Contact Box
        ========================================= */
     .contact-box {
       background-color: #f0f7f4;
       border-left: 5px solid #1b4332;
-      padding: 24px 28px;
-      border-radius: 8px;
-      margin-top: 36px;
+      padding: 22px 20px;
+      border-radius: 10px;
+      margin-top: 32px;
     }
 
     .contact-box h2 {
       margin: 0 0 4px;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       color: #1b4332;
     }
 
@@ -210,23 +237,38 @@
       color: #40594d;
     }
 
-    .contact-details p {
-      margin: 10px 0;
-      font-size: 1.05rem;
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .contact-details a {
-      display: inline-block;
+      display: flex;
+      align-items: center;
+      min-height: 44px; /* Accessible mobile touch target */
+      padding: 10px 14px;
+      background-color: #ffffff;
+      border: 1px solid #cce3d6;
+      border-radius: 8px;
       color: #1b4332;
       text-decoration: none;
       font-weight: bold;
-      padding: 4px 0;
+      font-size: 1rem;
       word-break: break-word;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .contact-details a:hover,
     .contact-details a:focus {
-      text-decoration: underline;
+      background-color: #d8f3dc;
+      border-color: #1b4332;
+    }
+
+    .contact-label {
+      color: #40594d;
+      font-weight: normal;
+      margin-right: 6px;
     }
 
     /* =========================================
@@ -234,61 +276,114 @@
        ========================================= */
     footer {
       text-align: center;
-      padding: 20px 24px;
+      padding: 20px 16px;
       background-color: #edf2f4;
       color: #555555;
       font-size: 0.9rem;
     }
 
     /* =========================================
-       Mobile & Tablet Responsive Adjustments
+       Sticky Mobile Action Bar (Phone Only)
        ========================================= */
-    @media (max-width: 600px) {
+    .mobile-sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      background-color: #1b4332;
+      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.16);
+      z-index: 100;
+    }
+
+    .mobile-sticky-bar a {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-weight: bold;
+      text-decoration: none;
+      letter-spacing: 0.2px;
+    }
+
+    .sticky-call {
+      background-color: #d8f3dc;
+      color: #1b4332;
+    }
+
+    .sticky-email {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(216, 243, 220, 0.45);
+    }
+
+    /* =========================================
+       Tablet & Desktop Layout (min-width: 640px)
+       ========================================= */
+    @media (min-width: 640px) {
+      body {
+        padding-bottom: 0; /* Sticky bar hidden on larger screens */
+      }
+
       .container {
-        margin: 12px;
-        border-radius: 8px;
+        margin: 28px auto;
+        border-radius: 12px;
       }
 
       header {
-        padding: 32px 18px;
+        padding: 40px 28px 34px;
       }
 
-      .header-contact {
-        flex-direction: column;
-        gap: 10px;
+      .header-actions {
+        flex-direction: row;
+        justify-content: center;
+        gap: 14px;
       }
 
-      .header-contact a {
-        width: 100%;
-        max-width: 280px;
-        padding: 10px 14px;
+      .btn-contact {
+        width: auto;
+        min-width: 200px;
       }
 
       main {
-        padding: 24px 16px;
+        padding: 36px 32px;
       }
 
       .listing-card {
-        flex-direction: column;
+        flex-direction: row;
       }
 
       .listing-image-wrap {
-        flex: none;
-        width: 100%;
-        aspect-ratio: 4 / 3;
-      }
-
-      .listing-image-wrap img {
-        min-height: auto;
+        flex: 0 0 250px;
+        width: 250px;
+        height: 150px;
       }
 
       .listing-content {
-        padding: 18px 16px 20px;
+        padding: 22px 24px;
       }
 
       .contact-box {
-        padding: 20px 18px;
-        margin-top: 28px;
+        padding: 26px 28px;
+      }
+
+      .contact-details {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .contact-details a {
+        flex: 1 1 240px;
+      }
+
+      .mobile-sticky-bar {
+        display: none;
       }
     }
   </style>
@@ -299,9 +394,9 @@
     <header>
       <h1>Frostproof Realty</h1>
       <p class="header-subtitle">Serving the Frostproof, Florida Area</p>
-      <div class="header-contact">
-        <a href="tel:+18636323734">Ph. 863-632-3734</a>
-        <a href="mailto:realtylady53@gmail.com">email: realtylady53@gmail.com</a>
+      <div class="header-actions">
+        <a class="btn-contact btn-header-primary" href="tel:+18636323734">Call (863) 632-3734</a>
+        <a class="btn-contact btn-header-secondary" href="mailto:realtylady53@gmail.com">Email Melba Taylor</a>
       </div>
     </header>
 
@@ -318,12 +413,11 @@
           <!-- Listing 1: 285 Overocker Cir -->
           <article class="listing-card">
             <div class="listing-image-wrap">
-              <!-- Replace src with the base64 string or local file path for 285 Overocker Cir -->
               <img
                 src="photos/dawest.jpg"
-                onerror="this.src='https://placehold.co/600x450/1b4332/d8f3dc?text=Property+Photo'"
+                onerror="this.src='https://placehold.co/250x150/1b4332/d8f3dc?text=285+Overocker+Cir'"
                 alt="Front exterior of 285 Overocker Cir, Frostproof, FL 33843"
-                loading="lazy">
+                loading="eager">
             </div>
             <div class="listing-content">
               <div class="listing-header">
@@ -339,10 +433,9 @@
           <!-- Listing 2: 1001 McClellan Rd -->
           <article class="listing-card">
             <div class="listing-image-wrap">
-              <!-- Replace src with the base64 string or local file path for 1001 McClellan Rd -->
               <img
                 src="photos/patseyt.jpg"
-                onerror="this.src='https://placehold.co/600x450/1b4332/d8f3dc?text=Property+Photo'"
+                onerror="this.src='https://placehold.co/250x150/1b4332/d8f3dc?text=1001+McClellan+Rd'"
                 alt="Front exterior of 1001 McClellan Rd, Frostproof, FL 33843"
                 loading="lazy">
             </div>
@@ -360,10 +453,9 @@
           <!-- Listing 3: 12 Hwy 630 W -->
           <article class="listing-card">
             <div class="listing-image-wrap">
-              <!-- Replace src with the base64 string or local file path for 12 Hwy 630 W -->
               <img
                 src="photos/treviat.jpg"
-                onerror="this.src='https://placehold.co/600x450/1b4332/d8f3dc?text=Property+Photo'"
+                onerror="this.src='https://placehold.co/250x150/1b4332/d8f3dc?text=12+Hwy+630+W'"
                 alt="Front exterior of 12 Hwy 630 W, Frostproof, FL 33843"
                 loading="lazy">
             </div>
@@ -381,10 +473,9 @@
           <!-- Listing 4: 45 Kelly Ridge Rd -->
           <article class="listing-card">
             <div class="listing-image-wrap">
-              <!-- Replace src with the base64 string or local file path for 45 Kelly Ridge Rd -->
               <img
                 src="photos/kellyt.jpg"
-                onerror="this.src='https://placehold.co/600x450/1b4332/d8f3dc?text=Property+Photo'"
+                onerror="this.src='https://placehold.co/250x150/1b4332/d8f3dc?text=45+Kelly+Ridge+Rd'"
                 alt="Front exterior of 45 Kelly Ridge Rd, Frostproof, FL 33843"
                 loading="lazy">
             </div>
@@ -398,6 +489,26 @@
               </p>
             </div>
           </article>
+
+          <!-- Listing 5: 121 Deer Rd -->
+          <article class="listing-card">
+            <div class="listing-image-wrap">
+              <img
+                src="photos/deert.jpg"
+                onerror="this.src='https://placehold.co/250x150/1b4332/d8f3dc?text=121+Deer+Rd'"
+                alt="Front exterior of 121 DEER RD, FROSTPROOF, FL 33843"
+                loading="lazy">
+            </div>
+            <div class="listing-content">
+              <div class="listing-header">
+                <h3 class="listing-address">121 DEER RD, FROSTPROOF, FL 33843</h3>
+                <span class="listing-price">$355,000</span>
+              </div>
+              <p class="listing-description">
+                Motivated seller! This spacious 3-bed, 2-bath home in gated Reedy Lake Estates (Frostproof, FL—90 minutes from Tampa and Orlando) offers high ceilings, a pass-through kitchen, and smart appliances (dishwasher, washer, dryer, water heater). The primary suite features a bay-window sitting area, walk-in closet, dual sinks, soaking tub, and walk-in shower. Updates include a 2020 solar array, central HVAC, and two-zone bedroom A/C. Enjoy a screened back porch, fenced pet area, utility building, double garage, and deeded Lake Reedy access with a community dock. Partially furnished option available.
+              </p>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -406,8 +517,8 @@
         <h2>Melba Taylor</h2>
         <p class="title">Licensed Real Estate Broker</p>
         <div class="contact-details">
-          <p>Email: <a href="mailto:realtylady53@gmail.com">realtylady53@gmail.com</a></p>
-          <p>Phone: <a href="tel:+18636323734">(863) 632-3734</a></p>
+          <a href="tel:+18636323734"><span class="contact-label">Phone:</span> (863) 632-3734</a>
+          <a href="mailto:realtylady53@gmail.com"><span class="contact-label">Email:</span> realtylady53@gmail.com</a>
         </div>
       </aside>
     </main>
@@ -417,5 +528,11 @@
       © 2026 Frostproof Realty. All rights reserved.
     </footer>
   </div>
+
+  <!-- Sticky Mobile Call / Email Action Bar -->
+  <nav class="mobile-sticky-bar" aria-label="Quick contact">
+    <a class="sticky-call" href="tel:+18636323734">Call Now</a>
+    <a class="sticky-email" href="mailto:realtylady53@gmail.com">Email</a>
+  </nav>
 </body>
 </html>
